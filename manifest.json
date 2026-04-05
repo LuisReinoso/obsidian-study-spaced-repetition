@@ -1,9 +1,9 @@
 {
-    "id": "obsidian-spaced-repetition",
-    "name": "Spaced Repetition",
+    "id": "obsidian-study-spaced-repetition",
+    "name": "Study Spaced Repetition",
     "version": "1.13.9",
     "minAppVersion": "1.2.8",
-    "description": "Fight the forgetting curve by reviewing flashcards & entire notes.",
+    "description": "Spaced repetition for Obsidian — fork of obsidian-spaced-repetition by Stephen Mwangi, part of the Study Obsidian toolkit. Upstream: https://github.com/st3v3nmw/obsidian-spaced-repetition",
     "author": "Stephen Mwangi",
     "authorUrl": "https://github.com/st3v3nmw",
     "helpUrl": "https://stephenmwangi.com/obsidian-spaced-repetition/",
