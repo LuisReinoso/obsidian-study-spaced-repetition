@@ -1,6 +1,15 @@
-# Obsidian Spaced Repetition Plugin
+# Obsidian Study Spaced Repetition Plugin
 
-<img src="https://img.shields.io/github/downloads/st3v3nmw/obsidian-spaced-repetition/total" /> <img src="https://img.shields.io/github/downloads/st3v3nmw/obsidian-spaced-repetition/latest/total?style=flat-square" /> <img src="https://img.shields.io/github/manifest-json/v/st3v3nmw/obsidian-spaced-repetition?style=flat-square" /> <img alt="Codecov" src="https://img.shields.io/codecov/c/gh/st3v3nmw/obsidian-spaced-repetition">
+> **Part of the Study Framework** — a small ecosystem of tools for evidence-based learning in Obsidian. Each piece is independent and usable on its own.
+>
+> | Component | Role |
+> |---|---|
+> | [**obsidian-speed-reading**](https://github.com/LuisReinoso/obsidian-speed-reading) | RSVP reader with retrieval practice, streaks, and session tracking |
+> | **obsidian-study-spaced-repetition** *(this repo)* | Spaced repetition flashcard review using `question::answer` notes (fork of `st3v3nmw/obsidian-spaced-repetition`) |
+> | [**obsidian-study-quiz**](https://github.com/LuisReinoso/obsidian-study-quiz) | In-note quiz UI powered by a self-hosted Claude backend (fork of `ECuiDev/obsidian-quiz-generator`) |
+> | [**claude-study-server**](https://github.com/LuisReinoso/claude-study-server) | Backend that generates the summaries, flashcards, and quiz questions consumed by the three plugins |
+>
+> This fork adds a "delete card" button to the review UI so bad AI-generated cards can be pruned inline. Otherwise identical to the upstream plugin — all credit for the core work goes to [@st3v3nmw](https://github.com/st3v3nmw). The fork has a unique plugin ID so it can coexist with the community-plugin version without auto-update conflicts.
 
 Fight the forgetting curve by reviewing flashcards & notes using spaced repetition 💡
 
