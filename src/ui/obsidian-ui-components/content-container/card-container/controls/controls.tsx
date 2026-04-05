@@ -7,6 +7,7 @@ import EditButtonComponent from "src/ui/obsidian-ui-components/content-container
 import MenuDotsButtonComponent from "src/ui/obsidian-ui-components/content-container/card-container/controls/menu-dots-button";
 import ResetButtonComponent from "src/ui/obsidian-ui-components/content-container/card-container/controls/reset-button";
 import SkipButtonComponent from "src/ui/obsidian-ui-components/content-container/card-container/controls/skip-button";
+import DeleteButtonComponent from "src/ui/obsidian-ui-components/content-container/card-container/controls/delete-button";
 import ModalCloseButtonComponent from "src/ui/obsidian-ui-components/content-container/modal-close-button";
 import EmulatedPlatform from "src/utils/platform-detector";
 
@@ -17,6 +18,7 @@ export default class ControlsComponent {
     public modalCloseButton: ModalCloseButtonComponent;
     public resetButton: ResetButtonComponent;
     public skipButton: SkipButtonComponent;
+    public deleteButton: DeleteButtonComponent;
     public menuDotsButton: MenuDotsButtonComponent;
 
     constructor(
@@ -29,6 +31,7 @@ export default class ControlsComponent {
         displayCurrentCardInfoNotice: () => void,
         skipCurrentCard: () => void,
         jumpToCurrentCard: () => Promise<void>,
+        deleteCurrentCard: () => Promise<void>,
         closeModal?: () => void,
     ) {
         this.controls = container.createDiv();
@@ -84,6 +87,12 @@ export default class ControlsComponent {
         this.skipButton = new SkipButtonComponent(
             this.controls,
             () => skipCurrentCard(),
+            EmulatedPlatform().isPhone || Platform.isPhone ? ["mod-raised"] : undefined,
+        );
+
+        this.deleteButton = new DeleteButtonComponent(
+            this.controls,
+            () => deleteCurrentCard(),
             EmulatedPlatform().isPhone || Platform.isPhone ? ["mod-raised"] : undefined,
         );
 

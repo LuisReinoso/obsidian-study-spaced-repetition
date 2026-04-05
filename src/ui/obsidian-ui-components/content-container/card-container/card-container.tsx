@@ -104,6 +104,7 @@ export class CardContainer {
             () => this._displayCurrentCardInfoNotice(),
             () => this._skipCurrentCard(),
             this._jumpToCurrentCard.bind(this),
+            () => this._deleteCurrentCard(),
             this.closeModal ? this.closeModal.bind(this) : undefined,
         );
 
@@ -271,6 +272,43 @@ export class CardContainer {
     private async _skipCurrentCard(): Promise<void> {
         this.reviewSequencer.skipCurrentCard();
         await this._showNextCard();
+    }
+
+    private async _deleteCurrentCard(): Promise<void> {
+        try {
+            const question = this._currentQuestion;
+            if (!question) return;
+
+            // Read the source file
+            const fileText: string = await question.note.file.read();
+
+            // Get the original question text (the line with question::answer)
+            const originalText = question.questionText.original;
+            if (!originalText) {
+                new Notice("Could not identify card text to delete.");
+                return;
+            }
+
+            // Remove the line(s) containing this card + any SR scheduling comment
+            const escapedText = originalText.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+            const pattern = new RegExp(
+                `\\s*${escapedText}\\s*(?:<!--SR:.*?-->)?\\s*`,
+                "g"
+            );
+            const newText = fileText.replace(pattern, "\n");
+
+            // Clean up extra blank lines
+            const cleanedText = newText.replace(/\n{3,}/g, "\n\n");
+
+            await question.note.file.write(cleanedText);
+            new Notice("Card deleted.");
+
+            // Skip to next card
+            this.reviewSequencer.skipCurrentCard();
+            await this._showNextCard();
+        } catch (err) {
+            new Notice(`Failed to delete card: ${(err as Error).message}`);
+        }
     }
 
     private _displayCurrentCardInfoNotice() {
