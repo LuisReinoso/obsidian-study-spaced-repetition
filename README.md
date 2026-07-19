@@ -6,8 +6,8 @@
 > |---|---|
 > | [**obsidian-speed-reading**](https://github.com/LuisReinoso/obsidian-speed-reading) | RSVP reader with retrieval practice, streaks, and session tracking |
 > | **obsidian-study-spaced-repetition** *(this repo)* | Spaced repetition flashcard review using `question::answer` notes (fork of `st3v3nmw/obsidian-spaced-repetition`) |
-> | [**obsidian-study-quiz**](https://github.com/LuisReinoso/obsidian-study-quiz) | In-note quiz UI powered by a self-hosted Claude backend (fork of `ECuiDev/obsidian-quiz-generator`) |
-> | [**claude-study-server**](https://github.com/LuisReinoso/claude-study-server) | Backend that generates the summaries, flashcards, and quiz questions consumed by the three plugins |
+> | [**obsidian-study-quiz**](https://github.com/LuisReinoso/obsidian-study-quiz) | In-note quiz UI powered by a self-hosted study-server backend (fork of `ECuiDev/obsidian-quiz-generator`) |
+> | [**study-server**](https://github.com/LuisReinoso/study-server) | Backend that generates the summaries, flashcards, and quiz questions consumed by the three plugins |
 >
 > This fork adds a "delete card" button to the review UI so bad AI-generated cards can be pruned inline. Otherwise identical to the upstream plugin — all credit for the core work goes to [@st3v3nmw](https://github.com/st3v3nmw). The fork has a unique plugin ID so it can coexist with the community-plugin version without auto-update conflicts.
 
