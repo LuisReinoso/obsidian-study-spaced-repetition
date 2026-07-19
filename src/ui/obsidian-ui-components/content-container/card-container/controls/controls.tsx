@@ -3,11 +3,11 @@ import { App, Menu, Platform } from "obsidian";
 import { ReviewResponse } from "src/algorithms/base/repetition-item";
 import { t } from "src/lang/helpers";
 import BackButtonComponent from "src/ui/obsidian-ui-components/content-container/card-container/controls/back-button";
+import DeleteButtonComponent from "src/ui/obsidian-ui-components/content-container/card-container/controls/delete-button";
 import EditButtonComponent from "src/ui/obsidian-ui-components/content-container/card-container/controls/edit-button";
 import MenuDotsButtonComponent from "src/ui/obsidian-ui-components/content-container/card-container/controls/menu-dots-button";
 import ResetButtonComponent from "src/ui/obsidian-ui-components/content-container/card-container/controls/reset-button";
 import SkipButtonComponent from "src/ui/obsidian-ui-components/content-container/card-container/controls/skip-button";
-import DeleteButtonComponent from "src/ui/obsidian-ui-components/content-container/card-container/controls/delete-button";
 import ModalCloseButtonComponent from "src/ui/obsidian-ui-components/content-container/modal-close-button";
 import EmulatedPlatform from "src/utils/platform-detector";
 

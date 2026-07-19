@@ -291,10 +291,7 @@ export class CardContainer {
 
             // Remove the line(s) containing this card + any SR scheduling comment
             const escapedText = originalText.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-            const pattern = new RegExp(
-                `\\s*${escapedText}\\s*(?:<!--SR:.*?-->)?\\s*`,
-                "g"
-            );
+            const pattern = new RegExp(`\\s*${escapedText}\\s*(?:<!--SR:.*?-->)?\\s*`, "g");
             const newText = fileText.replace(pattern, "\n");
 
             // Clean up extra blank lines
